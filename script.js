@@ -46,7 +46,7 @@
       el.setAttribute('aria-label', lang === 'kk' && kk ? kk : el.dataset.ruAria);
     });
     $$('.lang__btn').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
-    document.title = lang === 'kk' ? 'Demo Auto — Астанадағы автосалон: несие, trade-in, сатып алу' : 'Demo Auto — автосалон в Астане: кредит, trade-in, выкуп';
+    document.title = lang === 'kk' ? 'Sat Auto — Астанадағы халықтық автосалон: 11 банкте несие, trade-in, сатып алу' : 'Sat Auto — народный автосалон в Астане: кредит в 11 банках, trade-in, выкуп';
   };
   $$('.lang__btn').forEach((b) => b.addEventListener('click', () => {
     if (b.dataset.lang === lang) return;
@@ -115,7 +115,7 @@
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }) : null;
   const watch = (el) => (io ? io.observe(el) : el.classList.add('is-in'));
   $$('.reveal').forEach(watch);
-  // «Много банков»: провода и банки загораются по очереди, когда схема видна на экране
+  // «11 банков»: провода и банки загораются по очереди, когда схема видна на экране
   const fan = $('#fan');
   if (fan) {
     if (io) new IntersectionObserver((en, o) => { if (en[0].isIntersecting) { fan.classList.add('is-on'); o.disconnect(); } }, { threshold: 0.35 }).observe(fan);
@@ -258,7 +258,7 @@
   }
 
   /* ---------- Силуэт машины ---------- */
-  // Рисунки машин лежат в index.html (<symbol id="car-…">), их собирает <папка инструментов>/cars_gen.py
+  // Рисунки машин лежат в index.html (<symbol id="car-…">), их собирает sat-auto-tools/cars_gen.py
   const BODIES = ['sedan', 'suv', 'hatch', 'van'];
   const silSVG = (body, hex) => `<svg class="sil" viewBox="0 0 400 160" aria-hidden="true" style="--car:${hex}"><use href="#car-${BODIES.includes(body) ? body : 'suv'}"/></svg>`;
 
@@ -301,7 +301,7 @@
   const BARS = 16;
   let slides = ['all'], cur = 0, lock = -1, settleT = 0, bMin = 0, bMax = 1, STEP = 5e5;
   const mln = (v) => (v / 1e6).toLocaleString('ru-RU', { maximumFractionDigits: 1 });
-  const bodyImg = (b, cls = '') => `<img class="${cls}" src="img/body-${b}.webp?v=4" alt="" width="1080" height="600" loading="lazy" decoding="async" draggable="false">`;
+  const bodyImg = (b, cls = '') => `<img class="${cls}" src="img/body-${b}.webp?v=5" alt="" width="1080" height="600" loading="lazy" decoding="async" draggable="false">`;
   const slideX = (i) => { const el = reel.children[i]; return el ? el.offsetLeft - (reel.clientWidth - el.offsetWidth) / 2 : 0; };
   // положение каждой машины зависит только от прокрутки: в центре крупная, по краям меньше и темнее
   const paintTrack = () => {
@@ -408,7 +408,7 @@
     tabsEl.style.setProperty('--n', slides.length);
     tabsEl.innerHTML = '<span class="show__thumb" aria-hidden="true"></span>' + slides.map((b) => `<button type="button" class="show__tab" data-body="${b}" aria-pressed="false">${b === 'all'
       ? '<svg class="show__ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.6" height="6.6" rx="1.8"/><rect x="13.4" y="4" width="6.6" height="6.6" rx="1.8"/><rect x="4" y="13.4" width="6.6" height="6.6" rx="1.8"/><rect x="13.4" y="13.4" width="6.6" height="6.6" rx="1.8"/></svg>'
-      : `<img class="show__ic show__ic--car" src="img/mini-${b}.webp?v=2" alt="" width="324" height="135" decoding="async" draggable="false">`}<span class="show__lbl">${esc(d[b])}</span><span class="show__n"></span></button>`).join('');
+      : `<img class="show__ic show__ic--car" src="img/mini-${b}.webp?v=3" alt="" width="324" height="135" decoding="async" draggable="false">`}<span class="show__lbl">${esc(d[b])}</span><span class="show__n"></span></button>`).join('');
     const prices = cars.map((c) => c.price).filter((p) => p > 0);
     bMin = Math.ceil((prices.length ? Math.min(...prices) : 5e6) / STEP) * STEP;
     bMax = Math.max(bMin + STEP * 4, Math.ceil((prices.length ? Math.max(...prices) : 25e6) / STEP) * STEP);
@@ -1331,8 +1331,9 @@
     $('#mapFrame').src = `https://www.openstreetmap.org/export/embed.html?bbox=${m.lon - dx},${m.lat - dy},${m.lon + dx},${m.lat + dy}&layer=mapnik`;
   }
   if (CFG.gis) {
-    const id = (CFG.gis.match(/firm\/(\d+)/) || [])[1], revs = CFG.gis + (id ? '/tab/reviews' : '');
-    $('#heroRating').href = $('#rating').href = revs;
+    $('#heroRating').href = CFG.gis + '/tab/reviews';
+    $('#rating').href = CFG.gis + '/tab/reviews';
+    const id = (CFG.gis.match(/firm\/(\d+)/) || [])[1];
     $('#gisRoute').href = id && m.lat ? `https://2gis.kz/astana/directions/points/%7C${m.lon}%2C${m.lat}%3B${id}` : CFG.gis;
   }
 
